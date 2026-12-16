@@ -1,0 +1,6 @@
+{
+  "name": "tokpal",
+  "version": "3.0.0",
+  "author": { "name": "Tokpal maintainers" },
+  "description": "Keeps chats small: size guard, handoff notes and a token pet. Runs locally, with no network access or telemetry."
+}

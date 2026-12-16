@@ -1,0 +1,12 @@
+{
+  "name": "tokpal",
+  "owner": { "name": "Tokpal maintainers" },
+  "description": "Token saving tools for Claude Code",
+  "plugins": [
+    {
+      "name": "tokpal",
+      "source": "./plugin",
+      "description": "Keeps chats small: size guard, handoff notes and a token pet."
+    }
+  ]
+}

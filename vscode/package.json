@@ -1,0 +1,24 @@
+{
+  "name": "tokpal",
+  "displayName": "Tokpal",
+  "description": "Shows the size of your Claude Code chat in the status bar. Needs the Tokpal program and plugin. Not affiliated with Anthropic.",
+  "version": "3.0.0",
+  "publisher": "tokpal",
+  "private": true,
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "extensionKind": ["workspace"],
+  "activationEvents": ["onStartupFinished"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": true },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [{ "command": "tokpal.menu", "title": "Tokpal: Show options" }]
+  },
+  "scripts": {
+    "test": "node test.js",
+    "package": "npx --yes @vscode/vsce package --no-dependencies --allow-missing-repository --skip-license --out ../artifacts/tokpal-vscode.vsix"
+  }
+}

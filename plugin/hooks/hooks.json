@@ -1,0 +1,24 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "tokpal", "args": ["hook", "prompt"], "timeout": 10 }] }
+    ],
+    "PostToolUse": [
+      { "matcher": "Bash", "hooks": [
+        { "type": "command", "if": "Bash(dotnet *)", "command": "tokpal", "args": ["hook", "output"], "timeout": 10 },
+        { "type": "command", "if": "Bash(npm *)", "command": "tokpal", "args": ["hook", "output"], "timeout": 10 },
+        { "type": "command", "if": "Bash(npx *)", "command": "tokpal", "args": ["hook", "output"], "timeout": 10 },
+        { "type": "command", "if": "Bash(ng *)", "command": "tokpal", "args": ["hook", "output"], "timeout": 10 }
+      ] },
+      { "matcher": "PowerShell", "hooks": [
+        { "type": "command", "if": "PowerShell(dotnet *)", "command": "tokpal", "args": ["hook", "output"], "timeout": 10 },
+        { "type": "command", "if": "PowerShell(npm *)", "command": "tokpal", "args": ["hook", "output"], "timeout": 10 },
+        { "type": "command", "if": "PowerShell(npx *)", "command": "tokpal", "args": ["hook", "output"], "timeout": 10 },
+        { "type": "command", "if": "PowerShell(ng *)", "command": "tokpal", "args": ["hook", "output"], "timeout": 10 }
+      ] }
+    ],
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "tokpal", "args": ["hook", "start"], "timeout": 10 }] }
+    ]
+  }
+}

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Tokpal user manual</title>
+<meta name="claude:search" content="User manual and command reference for Tokpal, a plugin that keeps Claude Code chats small. Lists every chat and terminal command with copy buttons, what each chat size means, the recommended settings, install, update and uninstall steps, and fixes for common problems. Pink and blue, with a text-face pet. Also a cheat sheet or help page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ff9db6,#34101f);--ink:light-dark(#2b0d1a,#ffe6ed);--low:light-dark(#fff4f7,#23090f);--blue:#2740d8;--line:light-dark(#2b0d1a33,#ffe6ed33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,60px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+.low{background:var(--low)}.blue{background:var(--blue);color:#fff}
+h1,h2,h3{font-family:"Baloo 2",Figtree,sans-serif;line-height:1.05;margin:0 0 12px;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,52px)}h2{font-size:34px}h3{font-size:23px;margin:30px 0 4px}p{margin:0 0 14px;max-width:66ch}
+code{font-family:"JetBrains Mono",monospace;font-size:.9em;overflow-wrap:anywhere}
+nav{display:flex;gap:4px 24px;overflow-x:auto;background:#2b0d1a;padding:0 max(5vw,16px)}
+nav a{flex:none;color:#fff;font-weight:600;text-decoration:none;line-height:48px}nav a:hover{text-decoration:underline}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}
+.sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:28px;border-radius:22px;overflow:hidden;color:#2b0d1a}
+.sizes div{padding:24px 20px;background:#fff}.sizes div:nth-child(2){background:#ffe9a3}.sizes div:nth-child(3){background:#ffd23f}.sizes div:nth-child(4){background:var(--blue);color:#fff}
+.sizes b{display:block;font:700 28px/1.3 "JetBrains Mono",monospace;white-space:nowrap}.sizes strong{display:block;font:800 22px/1.2 "Baloo 2",sans-serif;margin:8px 0 4px}
+.row{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:6px 28px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.row p{margin:0}
+.cmd{display:flex;gap:10px;align-items:center;background:#2b0d1a;color:#fff;border-radius:12px;padding:6px 6px 6px 14px}
+.cmd pre{flex:1;margin:0;overflow-x:auto;font:15px/1.6 "JetBrains Mono",monospace}
+button{font:600 15px Figtree,sans-serif;min-height:44px;min-width:76px;border:0;border-radius:8px;background:#fff;color:#2b0d1a;cursor:pointer}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:8px}.three h3{margin-top:0}
+dl{margin:14px 0 0}dl div{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:4px 28px;padding:13px 0;border-top:1px solid var(--line)}dt{font-weight:700}dd{margin:0}
+.steps .cmd{margin:8px 0 18px}.steps p{margin:0}
+@media(max-width:760px){.row,.three,dl div{grid-template-columns:minmax(0,1fr)}.sizes{grid-template-columns:repeat(2,minmax(0,1fr))}.sizes div{padding:18px 14px}.sizes b{font-size:23px}}
+</style></head><body>
+<header class="band"><div class="in">
+<h1>Tokpal user manual</h1>
+<p>Claude re-reads your whole chat at every step, so big chats use more tokens. Tokpal tells you when a chat is getting too big and helps you continue in a small one.</p>
+<p><strong>The main habit:</strong> when you finish a task, run <code>/tokpal:handoff</code>, then <code>/clear</code>. If the next task is unrelated, just run <code>/clear</code>.</p>
+<div class="sizes">
+<div><b>(•ᴗ•)</b><strong>Under 60k tokens</strong>Light and happy.</div>
+<div><b>(•_•)</b><strong>From 60k</strong>Getting full. No message yet.</div>
+<div><b>(&gt;_&lt;)</b><strong>From 100k</strong>You get one warning. Keep working if you need to.</div>
+<div><b>(x_x)</b><strong>From 200k</strong>Your message is not sent until you act.</div>
+</div></div></header>
+
+<nav aria-label="Sections"><a href="#chat">Chat commands</a><a href="#terminal">Terminal commands</a><a href="#blocked">If you are blocked</a><a href="#settings">Settings</a><a href="#install">Install</a><a href="#problems">Problems</a><a href="#privacy">Privacy</a></nav>
+
+<section class="band low" id="chat"><div class="in"><h2>Chat commands</h2>
+<p>Type these in the Claude Code chat, in VS Code or the CLI.</p>
+<h3>Move to a fresh chat</h3>
+<div data-c="/tokpal:handoff">Saves a short note with the goal, decisions, changes and next steps. Uses some tokens, because Claude writes it.</div>
+<div data-c="/tokpal:handoff focus on the login bug">The same, but tells Claude what matters most. Use your own words.</div>
+<div data-c="/clear">Built into Claude Code. Starts a fresh chat, and your note loads by itself.</div>
+<h3>Control the guard</h3>
+<p>These use no tokens. Your choice applies to all your projects.</p>
+<div data-c="/tokpal:guard">Shows the current mode.</div>
+<div data-c="/tokpal:guard on">Warns at 100k and blocks at 200k. This is the default.</div>
+<div data-c="/tokpal:guard warn">Warns only. Never blocks.</div>
+<div data-c="/tokpal:guard off">No warnings or blocks. Handoff still works.</div>
+<h3>Choose the effort for one task</h3>
+<p>Your normal effort returns after the task.</p>
+<div data-c="/tokpal:quick rename this variable">Does a small task with low effort, to use fewer tokens.</div>
+<div data-c="/tokpal:deep find why the totals are wrong">Does a hard task with high effort. Uses more tokens.</div>
+<h3>Use a cheaper helper</h3>
+<p>Helpers work in their own context, so your chat stays small. Claude can also pick them by itself.</p>
+<div data-c="Use the tokpal:search agent to find where interest is calculated">Looks through many files on Haiku and returns only the answer.</div>
+<div data-c="Use the tokpal:builder agent to add a SupplierDto like CustomerDto">Makes a routine, already decided change on Sonnet.</div>
+<h3>Set up</h3>
+<div data-c="/tokpal:setup">Compares your settings with the recommended ones. Nothing changes until you choose. Uses some tokens.</div>
+<h3>Useful commands already in Claude Code</h3>
+<div data-c="/usage">Shows how much of your plan you have used.</div>
+<div data-c="/skills">Lets you turn off skills you don't use, which makes every chat smaller.</div>
+<div data-c="/mcp">Lets you turn off MCP servers you don't use, for the same reason.</div>
+</div></section>
+
+<section class="band" id="terminal"><div class="in"><h2>Terminal commands</h2>
+<p>Run these in PowerShell or any terminal, not in the chat. They use no tokens.</p>
+<h3>Everyday</h3>
+<div data-c="tokpal guard">Shows the guard mode. Add <code>on</code>, <code>warn</code> or <code>off</code> to change it.</div>
+<div data-c="tokpal limits 120000 250000">Changes the limits. The first number is the warning and the second is the block.</div>
+<div data-c="tokpal limits 100000 200000">Puts the default limits back.</div>
+<div data-c="tokpal pet off">Hides the pet. Use <code>pet on</code> to bring it back.</div>
+<div data-c="tokpal trim off">Stops shortening long build, test and install output. Use <code>trim on</code> to start again.</div>
+<div data-c="tokpal help">Lists all the commands.</div>
+<h3>Settings without using Claude</h3>
+<div data-c="tokpal setup show">Compares your settings with the recommended ones.</div>
+<div data-c="tokpal setup apply model effort">Applies only the items you name. See <a href="#settings" style="color:inherit">Settings</a> for the names.</div>
+<div data-c="tokpal setup apply all">Applies every recommended item.</div>
+<h3>Check the plugin</h3>
+<div data-c="tokpal verify plugin">Checks that the plugin files match the program. Run it inside the <code>tokpal</code> folder.</div>
+</div></section>
+
+<section class="band blue" id="blocked"><div class="in"><h2>If your message is blocked</h2>
+<p>The chat has reached 200k tokens. Choose one:</p>
+<div class="three">
+<div><h3>Continue in a small chat</h3><p>Run <code>/tokpal:handoff</code>, then <code>/clear</code>. Best for most cases.</p></div>
+<div><h3>Stay in this chat</h3><p>Send the message again with <code>--go</code> at the very end. It works for that message only.</p></div>
+<div><h3>Stop the blocks</h3><p>Run <code>/tokpal:guard warn</code> or <code>/tokpal:guard off</code>.</p></div>
+</div>
+<p style="margin:10px 0 0">Example: <code>fix the failing test --go</code></p>
+</div></section>
+
+<section class="band low" id="settings"><div class="in"><h2>Recommended settings</h2>
+<p>All of these are optional. They go into your own Claude Code settings, and the old file is backed up first. They apply to new chats in all your projects.</p>
+<dl>
+<div><dt><code>model</code></dt><dd>Uses Opus by default.</dd></div>
+<div><dt><code>effort</code></dt><dd>Sets effort to medium. Raise it when a task is hard.</dd></div>
+<div><dt><code>folders</code></dt><dd>Stops Claude's Read tool from opening <code>node_modules</code>, <code>dist</code>, <code>bin</code> and <code>obj</code>.</dd></div>
+<div><dt><code>statusline</code></dt><dd>Shows the pet, chat size and guard mode. CLI only. If you already have a status line, yours is kept.</dd></div>
+<div><dt><code>protect</code></dt><dd>Stops Claude's edit tools from changing plugin files or the guard settings.</dd></div>
+</dl></div></section>
+
+<section class="band" id="install"><div class="in steps"><h2>Install, update and remove</h2>
+<p>You need the .NET SDK 8 or newer and the Claude Code CLI. Get the <code>tokpal</code> folder from your lead and keep it somewhere permanent, because the plugin is linked to it. Run each step inside that folder.</p>
+<h3>Install</h3>
+<p>1. Install the program.</p>
+<div class="cmd"><pre>dotnet pack src/Tokpal -c Release -o artifacts
+dotnet tool install --global Tokpal --add-source artifacts</pre></div>
+<p>2. Open a new terminal in the same folder and add the plugin.</p>
+<div class="cmd"><pre>claude plugin marketplace add ./
+claude plugin install tokpal@tokpal</pre></div>
+<p>3. Restart Claude Code. In VS Code, press Ctrl+Shift+P and choose Developer: Reload Window. Then run <code>/tokpal:setup</code> in a chat.</p>
+<p>4. Optional: show the chat size in the VS Code status bar. This needs Node.js. Reload the window afterwards.</p>
+<div class="cmd"><pre>cd vscode
+npm run package
+code --install-extension ../artifacts/tokpal-vscode.vsix</pre></div>
+<h3>Update</h3>
+<p>Replace the folder's contents with the new version, run these, then restart Claude Code. Repeat install step 4 if you use the VS Code status bar.</p>
+<div class="cmd"><pre>dotnet pack src/Tokpal -c Release -o artifacts
+dotnet tool update --global Tokpal --add-source artifacts
+claude plugin marketplace update tokpal
+claude plugin update tokpal@tokpal</pre></div>
+<h3>Remove</h3>
+<p>If you use the Tokpal status line, first delete <code>statusLine</code> from <code>~/.claude/settings.json</code>. Other settings you accepted also stay until you change them there.</p>
+<div class="cmd"><pre>claude plugin uninstall tokpal@tokpal
+dotnet tool uninstall --global Tokpal</pre></div>
+<p>To delete its saved data too, delete the <code>.tokpal</code> folder in your user folder.</p>
+</div></section>
+
+<section class="band low" id="problems"><div class="in"><h2>Common problems</h2><dl>
+<div><dt>"tokpal" is not found</dt><dd>Close and reopen the terminal and VS Code. If that doesn't help, add <code>%USERPROFILE%\.dotnet\tools</code> to your PATH (<code>~/.dotnet/tools</code> on Mac and Linux).</dd></div>
+<div><dt>The <code>/tokpal</code> commands don't appear</dt><dd>Restart Claude Code, or reload the VS Code window. Run <code>claude plugin list</code> in a terminal to check that it is installed.</dd></div>
+<div><dt>The note did not load</dt><dd>A note loads once, in the next new chat in the same project, within 12 hours.</dd></div>
+<div><dt>I can't see the pet or token count</dt><dd>In VS Code, do install step 4. It shows the most recently active chat in the open folder, after its first message. In the CLI, run <code>tokpal setup apply statusline</code> and start a new chat.</dd></div>
+<div><dt>It says the plugin files differ</dt><dd>The plugin and program are different versions. Follow the update steps. If you did not expect this, reinstall both.</dd></div>
+<div><dt>Claude only sees part of a build log</dt><dd>Long output of successful builds, tests and installs is shortened. Errors and warnings are kept, and Claude is told where the full text is. To stop it, run <code>tokpal trim off</code>.</dd></div>
+<div><dt>There is no warning in a big chat</dt><dd>Check the mode with <code>/tokpal:guard</code>. Each warning shows only once per chat. If the tool can't read the chat size, it stays silent and never blocks you.</dd></div>
+</dl></div></section>
+
+<section class="band blue" id="privacy"><div class="in"><h2>Your privacy</h2>
+<div class="three">
+<div><h3>Nothing is sent</h3><p>Tokpal runs on your computer, with no tracking or account. Nobody else sees your numbers.</p></div>
+<div><h3>What it saves</h3><p>Your choices, small session records (project path, transcript path and last warning), handoff notes and the full text of shortened build output. Session records are deleted after 14 days, notes after 30 and build output after 2.</p></div>
+<div><h3>Keep secrets out</h3><p>Common passwords and keys are removed from notes, but it can't catch everything. Don't put secrets in chats.</p></div>
+</div></div></section>
+<script>
+{
+for(const d of document.querySelectorAll('[data-c]')){
+  const p=document.createElement('p');p.append(...d.childNodes);
+  const c=document.createElement('div');c.className='cmd';
+  const pre=document.createElement('pre');pre.textContent=d.dataset.c;c.append(pre);
+  d.className='row';d.append(c,p);
+}
+for(const c of document.querySelectorAll('.cmd')){
+  const pre=c.querySelector('pre'),b=document.createElement('button');
+  b.textContent='Copy';b.setAttribute('aria-label','Copy '+pre.textContent);c.append(b);
+  b.onclick=async()=>{try{await navigator.clipboard.writeText(pre.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(pre);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1600)};
+}
+}
+</script></body></html>

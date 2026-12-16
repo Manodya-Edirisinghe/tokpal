@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- Runs on .NET 8 or any newer runtime the developer already has. -->
+    <RollForward>Major</RollForward>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <TieredPGO>false</TieredPGO>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>tokpal</ToolCommandName>
+    <PackageId>Tokpal</PackageId>
+    <Version>3.0.0</Version>
+    <Description>Keeps Claude Code chats small. Local only: no network access and no telemetry.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Reference copy of the plugin, used to detect changed files on disk. -->
+    <EmbeddedResource Include="../../plugin/**/*" LogicalName="plugin/$([System.String]::Copy('%(RecursiveDir)').Replace('\','/'))%(Filename)%(Extension)" />
+    <InternalsVisibleTo Include="Tokpal.Tests" />
+  </ItemGroup>
+</Project>
