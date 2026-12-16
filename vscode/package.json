@@ -4,6 +4,7 @@
   "description": "Shows the size of your Claude Code chat in the status bar. Needs the Tokpal program and plugin. Not affiliated with Anthropic.",
   "version": "3.0.0",
   "publisher": "tokpal",
+  "license": "MIT",
   "private": true,
   "engines": { "vscode": "^1.90.0" },
   "categories": ["Other"],

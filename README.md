@@ -118,3 +118,7 @@ Run `/plugin uninstall tokpal@tokpal` in Claude Code, then `dotnet tool uninstal
 ## Develop
 
 `dotnet test tests/Tokpal.Tests`, `node vscode/test.js <path to tokpal>`, then `claude plugin validate plugin --strict`. When you release, change the version in `Tokpal.csproj`, `plugin/.claude-plugin/plugin.json` and `vscode/package.json`.
+
+## Licence
+
+[MIT](LICENSE)
