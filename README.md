@@ -1,8 +1,12 @@
 # Tokpal
 
+<img src="docs/cover.jpg" width="420" alt="Little Tokpal holds up one short handoff note beside a big terminal character struggling under a pile of chat messages">
+
 A Claude Code plugin that keeps chats small, because every step in a chat re-reads the whole chat.
 
 Everything runs on your computer. There is no network access, telemetry or account. This project is not affiliated with Anthropic.
+
+**New here?** Watch the [short video](docs/tokpal.mp4). For the full step-by-step guide, open `docs/index.html` in your browser after you clone this repository.
 
 ## Install
 
