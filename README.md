@@ -75,6 +75,26 @@ tokpal limits 120000 250000    change the warning and block limits
 tokpal guard                   show the current mode
 ```
 
+### Change the limits
+
+Tokpal warns at 100,000 tokens and blocks at 200,000. To change that, give the warning limit first, then the block limit.
+
+**In a terminal:** run this in any normal terminal, not in the Claude Code prompt:
+
+```
+tokpal limits 300000 400000
+```
+
+**In VS Code** (needs the extension from step 4 of the install):
+
+1. Click the chat size in the status bar, at the bottom right.
+2. Choose **Change limits...**.
+3. Type both numbers with a space between them, for example `300000 400000`, and press Enter.
+
+Both ways change the same setting. It applies to all your chats from your next prompt, with no restart. The warning limit must be lower than the block limit. To go back to the defaults, use `100000 200000`.
+
+These limits don't change how much Claude can hold. If your model's context window is smaller than your block limit, Claude Code may compact the chat first. Run `/context` in Claude Code to see your maximum.
+
 ## Good to know
 
 - A note loads once, in the next new chat in the same project, within 12 hours.
